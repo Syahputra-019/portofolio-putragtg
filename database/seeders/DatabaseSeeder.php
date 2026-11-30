@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Database\Seeders\AdminSeeder;
 use Database\Seeders\ExperienceSeeder;
 use Database\Seeders\ProfileSeeder;
 use Database\Seeders\ProjectSeeder;
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
             SkillSeeder::class,
             ProjectSeeder::class,
             ExperienceSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }
