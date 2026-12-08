@@ -1,31 +1,32 @@
 @props(['project'])
 
-<div
-    x-data="tiltCard"
-    @mousemove="tilt($event)"
-    @mouseleave="reset()"
+<div x-data="tiltCard" @mousemove="tilt($event)" @mouseleave="reset()"
     :style="`transform: perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`"
-    class="relative bg-panel border border-line rounded-xl p-6 transition-transform duration-150 ease-out"
->
-    <span class="absolute -top-px -left-px w-4 h-4 border-t-2 border-l-2 border-amber"></span>
-    <span class="absolute -top-px -right-px w-4 h-4 border-t-2 border-r-2 border-amber"></span>
-    <span class="absolute -bottom-px -left-px w-4 h-4 border-b-2 border-l-2 border-amber"></span>
-    <span class="absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-amber"></span>
-
+    class="bg-panel border-line relative rounded-xl border p-6 transition-transform duration-150 ease-out">
+    <span class="border-amber absolute -left-px -top-px h-4 w-4 border-l-2 border-t-2"></span>
+    <span class="border-amber absolute -right-px -top-px h-4 w-4 border-r-2 border-t-2"></span>
+    <span class="border-amber absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2"></span>
+    <span class="border-amber absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2"></span>
+    @if ($project->thumbnail)
+        <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}"
+            class="border-line mb-4 h-40 w-full rounded-lg border object-cover">
+    @endif
+    
     @if ($project->is_featured)
-        <span class="font-mono text-xs text-amber tracking-wider">FEATURED</span>
+        <span class="text-amber font-mono text-xs tracking-wider">FEATURED</span>
     @endif
 
-    <h3 class="text-xl font-semibold mt-2">{{ $project->title }}</h3>
-    <p class="text-muted text-sm mt-2 leading-relaxed">{{ $project->description }}</p>
+    <h3 class="mt-2 text-xl font-semibold">{{ $project->title }}</h3>
+    <p class="text-muted mt-2 text-sm leading-relaxed">{{ $project->description }}</p>
 
-    <div class="flex flex-wrap gap-2 mt-4">
+    <div class="mt-4 flex flex-wrap gap-2">
         @foreach ($project->skills as $skill)
-            <span class="font-mono text-xs bg-line/40 text-cyan px-2 py-1 rounded">{{ $skill->name }}</span>
+            <span class="bg-line/40 text-cyan rounded px-2 py-1 font-mono text-xs">{{ $skill->name }}</span>
         @endforeach
     </div>
 
-    <a href="{{ route('projects.show', $project) }}" class="inline-block mt-4 font-mono text-xs text-cyan hover:underline">
+    <a href="{{ route('projects.show', $project) }}"
+        class="text-cyan mt-4 inline-block font-mono text-xs hover:underline">
         lihat detail →
     </a>
 </div>

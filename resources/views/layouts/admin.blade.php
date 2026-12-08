@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,28 +10,35 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="bg-ink text-paper font-sans antialiased">
-    <div class="md:flex min-h-screen">
-        <aside class="md:w-56 md:shrink-0 border-b md:border-b-0 md:border-r border-line bg-panel/50">
+    <div class="min-h-screen md:flex">
+        <aside class="border-line bg-panel/50 border-b md:w-56 md:shrink-0 md:border-b-0 md:border-r">
             <div class="px-6 py-5">
-                <a href="{{ route('admin.dashboard') }}" class="font-mono text-sm text-cyan border border-line rounded px-2 py-1">NK. admin</a>
+                <a href="{{ route('admin.dashboard') }}"
+                    class="text-cyan border-line rounded border px-2 py-1 font-mono text-sm">NK. admin</a>
             </div>
 
-            <nav class="px-6 pb-5 md:pb-0 flex flex-wrap md:flex-col gap-x-5 gap-y-3">
+            <nav class="flex flex-wrap gap-x-5 gap-y-3 px-6 pb-5 md:flex-col md:pb-0">
                 <x-admin-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">Dashboard</x-admin-link>
                 <x-admin-link :href="route('admin.skills.index')" :active="request()->routeIs('admin.skills.*')">Skills</x-admin-link>
+                <x-admin-link :href="route('admin.projects.index')" :active="request()->routeIs('admin.projects.*')">Projek</x-admin-link>
+                <x-admin-link :href="route('admin.experiences.index')" :active="request()->routeIs('admin.experiences.*')">Pengalaman</x-admin-link>
+                <x-admin-link :href="route('admin.messages.index')" :active="request()->routeIs('admin.messages.*')">Pesan</x-admin-link>
+                <x-admin-link :href="route('admin.profile.edit')" :active="request()->routeIs('admin.profile.*')">Profil</x-admin-link>
                 <x-admin-link :href="route('home')" target="_blank">Lihat situs ↗</x-admin-link>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="font-mono text-xs text-muted hover:text-cyan transition">Logout</button>
+                    <button type="submit"
+                        class="text-muted hover:text-cyan font-mono text-xs transition">Logout</button>
                 </form>
             </nav>
         </aside>
 
-        <main class="flex-1 min-w-0 px-6 md:px-10 py-8">
+        <main class="min-w-0 flex-1 px-6 py-8 md:px-10">
             @if (session('success'))
-                <div class="mb-6 bg-cyan/10 border border-cyan text-cyan rounded-lg px-4 py-3 text-sm">
+                <div class="bg-cyan/10 border-cyan text-cyan mb-6 rounded-lg border px-4 py-3 text-sm">
                     {{ session('success') }}
                 </div>
             @endif
@@ -39,4 +47,5 @@
         </main>
     </div>
 </body>
+
 </html>

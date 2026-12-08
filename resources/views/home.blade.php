@@ -125,7 +125,15 @@
             </div>
         @endif
 
-        <form action="{{ route('contact.store') }}" method="POST" class="mt-8 max-w-lg space-y-4">
+        @if ($errors->any())
+            <div class="bg-amber/10 border-amber text-amber mt-6 max-w-lg rounded-lg border px-4 py-3 text-sm">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        <form action="{{ route('contact.store') }}#contact" method="POST" class="mt-8 max-w-lg space-y-4">
             @csrf
 
             <div>
