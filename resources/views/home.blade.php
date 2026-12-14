@@ -1,11 +1,13 @@
 @extends('layouts.app')
+@section('title', $profile->name)
+@section('description', Str::limit(Str::squish($profile->bio ?? ''), 160))
 
 @section('content')
 
     {{-- Blade comment kayak gini gak pernah muncul di HTML akhir, beda dari <!-- --> biasa --}}
 
     {{-- Hero --}}
-    <section class="mx-auto max-w-5xl px-6 pb-20 pt-12 md:px-12">
+    <section class="reveal mx-auto max-w-5xl px-6 pb-20 pt-12 md:px-12">
         <div class="border-line relative rounded-xl border border-dashed p-8 md:p-12">
             <span class="border-cyan absolute -left-px -top-px h-5 w-5 border-l-2 border-t-2"></span>
             <span class="border-cyan absolute -right-px -top-px h-5 w-5 border-r-2 border-t-2"></span>
@@ -40,7 +42,7 @@
     </section>
 
     {{-- About --}}
-    <section id="about" class="mx-auto max-w-5xl px-6 pb-20 md:px-12">
+    <section id="about" class="reveal mx-auto max-w-5xl px-6 pb-20 md:px-12">
         <p class="text-cyan font-mono text-xs tracking-wider">// tentang</p>
         <div class="mt-6 grid gap-8 md:grid-cols-3">
             <p class="text-muted leading-relaxed md:col-span-2">{{ $profile->bio }}</p>
@@ -58,7 +60,7 @@
         <p class="text-cyan font-mono text-xs tracking-wider">// skills</p>
         <div class="mt-6 grid gap-8 md:grid-cols-2">
             @foreach ($skills as $category => $categorySkills)
-                <div>
+                <div class="reveal" style="--reveal-delay: {{ $loop->index * 120 }}ms">
                     <h3 class="text-muted mb-3 font-mono text-xs uppercase tracking-wider">{{ $category }}</h3>
                     <div class="space-y-3">
                         @foreach ($categorySkills as $skill)
@@ -85,7 +87,7 @@
         <div class="relative mt-8 space-y-10">
             <div class="bg-line absolute bottom-2 left-0 top-2 w-px"></div>
             @foreach ($experiences as $experience)
-                <div class="relative pl-8">
+                <div class="reveal relative pl-8" style="--reveal-delay: {{ $loop->index * 120 }}ms">
                     <span class="bg-cyan absolute left-0 top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full"></span>
 
                     <span class="text-amber font-mono text-xs uppercase tracking-wider">{{ $experience->type }}</span>
@@ -115,7 +117,7 @@
     </section>
 
     {{-- Contact --}}
-    <section id="contact" class="mx-auto max-w-5xl px-6 pb-24 md:px-12">
+    <section id="contact" class="reveal mx-auto max-w-5xl px-6 pb-24 md:px-12">
         <p class="text-cyan font-mono text-xs tracking-wider">// kontak</p>
         <h2 class="mt-2 text-2xl font-bold">Ada projek atau kolaborasi?</h2>
 
@@ -133,7 +135,7 @@
             </div>
         @endif
 
-        <form action="{{ route('contact.store') }}#contact" method="POST" class="mt-8 max-w-lg space-y-4">
+        <form action="{{ route('contact.store') }}#contact" method="POST" novalidate class="mt-8 max-w-lg space-y-4">
             @csrf
 
             <div>

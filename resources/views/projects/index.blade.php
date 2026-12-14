@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Projek')
-
+@section('description', 'Kumpulan projek web yang pernah saya bangun.')
 @section('content')
     <section class="max-w-5xl mx-auto px-6 md:px-12 pt-12 pb-20">
         <p class="font-mono text-xs text-cyan tracking-wider">// semua projek</p>

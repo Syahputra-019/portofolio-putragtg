@@ -1,7 +1,11 @@
 @extends('layouts.app')
 
 @section('title', $project->title)
+@section('description', Str::limit(Str::squish($project->description ?: 'Detail projek '.$project->title), 160))
 
+@if ($project->thumbnail)
+    @section('og_image', asset('storage/' . $project->thumbnail))
+@endif
 @section('content')
     <article class="max-w-3xl mx-auto px-6 md:px-12 pt-12 pb-20">
         <a href="{{ route('projects.index') }}" class="font-mono text-xs text-muted hover:text-cyan transition">← semua projek</a>

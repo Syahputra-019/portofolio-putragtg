@@ -5,7 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title', 'Nama Kamu') — Portfolio</title>
+    <meta name="description" content="@yield('description', 'Portofolio developer web: projek, skill, dan pengalaman.')">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
+    <meta name="theme-color" content="#0B1220">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Portfolio">
+    <meta property="og:title" content="@yield('title', 'Nama Kamu')">
+    <meta property="og:description" content="@yield('description', 'Portofolio developer web: projek, skill, dan pengalaman.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @hasSection('og_image')
+        <meta property="og:image" content="@yield('og_image')">
+        <meta name="twitter:card" content="summary_large_image">
+    @else
+        <meta name="twitter:card" content="summary">
+    @endif
+
+
+    <script>
+        document.documentElement.classList.add('js')
+    </script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

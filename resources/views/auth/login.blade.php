@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Login')
-
+@section('robots', 'noindex, nofollow')
 @section('content')
     <section class="max-w-sm mx-auto px-6 pt-16 pb-20">
         <p class="font-mono text-xs text-cyan tracking-wider">// admin</p>
